@@ -1,0 +1,1544 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operação Chave-Fechadura — Introdução à Farmacologia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE DESIGN (PALETA ACADÊMICO-CIENTÍFICA)
+       ========================================================================== */
+    :root {
+      --teal-dark: #0f3d4c;
+      --teal-mid: #164e63;
+      --teal-light: #e6f4f7;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --gold-border: #f59e0b;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #10b981;
+      --coral: #e11d48;
+      --coral-light: #fff1f2;
+      --coral-border: #fb7185;
+      --bg-page: #f4f7f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #e2e8f0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 61, 76, 0.14);
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* ==========================================================================
+       HEADER E BARRA DE STATUS
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #f8fafc;
+    }
+
+    .stat-pill span.val {
+      color: #fde68a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       CONTAINER PRINCIPAL E INSTRUÇÕES
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .instruction-bar {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--indigo);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .instruction-bar strong {
+      color: var(--text-main);
+    }
+
+    .phase-badge {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       TOAST / BANNER DE FEEDBACK (SEM ALERT)
+       ========================================================================== */
+    .feedback-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      max-width: 560px;
+      width: calc(100% - 2rem);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .feedback-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .feedback-toast.error {
+      border-color: var(--coral-border);
+      background: var(--coral-light);
+    }
+
+    .feedback-toast.success {
+      border-color: var(--emerald-border);
+      background: var(--emerald-light);
+    }
+
+    .toast-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .toast-content h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .feedback-toast.error .toast-content h4 { color: #be123c; }
+    .feedback-toast.success .toast-content h4 { color: #047857; }
+
+    .toast-content p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       FASE 1: LAYOUT CHAVES & FECHADURAS
+       ========================================================================== */
+    .game-board {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-title .count-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--teal-light);
+      color: var(--teal-mid);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    /* Área das Chaves */
+    .keys-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 96px;
+    }
+
+    .keys-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .key-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: grab;
+      user-select: none;
+      transition: var(--transition);
+      box-shadow: 0 2px 4px rgba(217, 119, 6, 0.08);
+    }
+
+    .key-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.16);
+    }
+
+    .key-card:active {
+      cursor: grabbing;
+    }
+
+    .key-card.selected {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .key-card.selected .key-svg {
+      color: var(--indigo);
+    }
+
+    .key-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+
+    .key-card.used {
+      display: none;
+    }
+
+    .key-svg {
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .key-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    /* Área das Fechaduras */
+    .locks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .lock-card {
+      background: var(--surface);
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lock-card:hover:not(.unlocked) {
+      border-color: var(--indigo);
+      background: #fafbff;
+      transform: translateY(-2px);
+    }
+
+    .lock-card.drag-over:not(.unlocked) {
+      border-style: solid;
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: scale(1.015);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+    }
+
+    .lock-card.unlocked {
+      border-style: solid;
+      border-color: var(--emerald-border);
+      background: var(--emerald-light);
+      cursor: default;
+      animation: unlockPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lock-card.shake {
+      animation: shakeError 0.45s ease-in-out;
+      border-color: var(--coral);
+      background: var(--coral-light);
+    }
+
+    .lock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .lock-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--teal-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lock-card.unlocked .lock-icon-wrap {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .lock-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .lock-card.unlocked .lock-badge {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .lock-definition {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Banner de Transição para Fase 2 */
+    .phase1-complete-banner {
+      margin-top: 1.75rem;
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .phase1-complete-banner.visible {
+      display: flex;
+    }
+
+    .phase1-complete-banner h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .phase1-complete-banner p {
+      font-size: 0.92rem;
+      color: #d1fae5;
+    }
+
+    /* ==========================================================================
+       BOTÕES PRIMÁRIOS
+       ========================================================================== */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #b45309 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.3);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.38);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-mid) 100%);
+      box-shadow: 0 6px 16px rgba(15, 61, 76, 0.25);
+    }
+
+    .btn-teal:hover {
+      box-shadow: 0 10px 22px rgba(15, 61, 76, 0.35);
+    }
+
+    /* ==========================================================================
+       FASE 2: RODADA BÔNUS — A FECHADURA PEGADINHA
+       ========================================================================== */
+    .screen-section {
+      display: none;
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .screen-section.active {
+      display: block;
+    }
+
+    .clinical-case-card {
+      background: linear-gradient(135deg, #0f3d4c 0%, #155e75 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .clinical-case-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .clinical-case-quote {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #f8fafc;
+    }
+
+    .bonus-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .bonus-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .bonus-card.locked-step {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
+
+    .bonus-card.solved {
+      border-color: var(--emerald-border);
+      background: var(--emerald-light);
+    }
+
+    .bonus-question {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--teal-dark);
+      color: #ffffff;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bonus-card.solved .step-num {
+      background: var(--emerald);
+    }
+
+    .bonus-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .option-key-btn {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 10px;
+      padding: 0.6rem 1.05rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .option-key-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #fef3c7;
+      transform: translateY(-2px);
+    }
+
+    .option-key-btn.correct {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .option-key-btn.wrong {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      color: var(--coral);
+      animation: shakeError 0.4s ease;
+    }
+
+    .bonus-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .bonus-feedback.show {
+      display: block;
+    }
+
+    .bonus-feedback.ok {
+      background: rgba(5, 150, 105, 0.12);
+      color: #065f46;
+      border-left: 3px solid var(--emerald);
+    }
+
+    .bonus-feedback.err {
+      background: var(--coral-light);
+      color: #be123c;
+      border-left: 3px solid var(--coral);
+    }
+
+    /* ==========================================================================
+       TELA FINAL DE CONCLUSÃO
+       ========================================================================== */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-md);
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .medal-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid var(--gold-border);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.1rem;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.22);
+    }
+
+    .summary-title {
+      font-size: 1.75rem;
+      color: var(--teal-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 0.75rem;
+    }
+
+    .metric-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .science-note {
+      text-align: left;
+      background: linear-gradient(135deg, #eef2ff 0%, #e6f4f7 100%);
+      border: 1.5px solid #c7d2fe;
+      border-left: 5px solid var(--indigo);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .science-note h4 {
+      color: var(--indigo);
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .science-note p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       ANIMAÇÕES
+       ========================================================================== */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes unlockPop {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE (TABLET E MOBILE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .game-board {
+        grid-template-columns: 1fr;
+      }
+      .keys-panel {
+        position: static;
+      }
+      .keys-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 1rem;
+      }
+      .locks-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .clinical-case-quote {
+        font-size: 1.05rem;
+      }
+      .summary-card {
+        padding: 1.5rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- SVG Chave -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Operação Chave-Fechadura</h1>
+          <p>Farmacologia Básica • Aula 02 (Rang &amp; Dale • Golan)</p>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="stat-pill" title="Fechaduras abertas na Fase 1">
+          <span>Progresso:</span>
+          <span class="val" id="hud-progress">0/6</span>
+        </div>
+        <div class="stat-pill" title="Acertos / Tentativas">
+          <span>Acertos:</span>
+          <span class="val" id="hud-attempts">0/0</span>
+        </div>
+        <div class="stat-pill" title="Cronômetro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="val" id="hud-timer">00:00</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Alternar som">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Som</span>
+        </button>
+        <button class="icon-btn" id="btn-restart" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Reiniciar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- FASE 1: OS 8 PARES CHAVE-FECHADURA -->
+    <section id="screen-phase1" class="screen-section active">
+      <div class="instruction-bar">
+        <div>
+          <strong>Como jogar:</strong> Arraste uma <strong>chave (conceito)</strong> até a <strong>fechadura (definição)</strong> correspondente — ou <strong>clique na chave</strong> e depois <strong>clique na fechadura</strong>.
+        </div>
+        <span class="phase-badge">Fase 1 • 6 Pares</span>
+      </div>
+
+      <div class="game-board">
+        <!-- Coluna das Chaves -->
+        <aside class="keys-panel">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            Chaves (Conceitos)
+            <span class="count-tag" id="keys-remaining">6 restantes</span>
+          </div>
+          <div class="keys-list" id="keys-container"></div>
+        </aside>
+
+        <!-- Grade das Fechaduras -->
+        <section>
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f3d4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Fechaduras (Definições)
+          </div>
+          <div class="locks-grid" id="locks-container"></div>
+        </section>
+      </div>
+
+      <!-- Banner ao concluir Fase 1 -->
+      <div class="phase1-complete-banner" id="phase1-banner">
+        <div>
+          <h3>Todas as 6 fechaduras foram destrancadas!</h3>
+          <p>Agora teste seu raciocínio clínico na Rodada Bônus: <strong>A Fechadura Pegadinha</strong>.</p>
+        </div>
+        <button class="btn-primary" id="btn-go-bonus" type="button">
+          Avançar para Rodada Bônus
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FASE 2: RODADA BÔNUS — A FECHADURA PEGADINHA -->
+    <section id="screen-phase2" class="screen-section">
+      <div class="instruction-bar">
+        <div>
+          <strong>Rodada Bônus:</strong> Leia o mini-caso clínico abaixo e escolha a chave exata para cada uma das 2 perguntas sequenciais.
+        </div>
+        <span class="phase-badge">Fase 2 • Fechadura Pegadinha</span>
+      </div>
+
+      <div class="clinical-case-card">
+        <div class="clinical-case-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Mini-Caso Clínico
+        </div>
+        <p class="clinical-case-quote">
+          “Um paciente com insônia toma chá de camomila, faz higiene do sono e, em outra ocasião, usa zolpidem 10 mg em comprimido.”
+        </p>
+      </div>
+
+      <div class="bonus-steps" id="bonus-container"></div>
+
+      <div style="margin-top: 1.75rem; text-align: right; display: none;" id="bonus-finish-wrap">
+        <button class="btn-primary btn-teal" id="btn-go-summary" type="button">
+          Ver Resultado Final e Nota Científica
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA FINAL DE CONCLUSÃO -->
+    <section id="screen-summary" class="screen-section">
+      <div class="summary-card">
+        <div class="medal-wrap" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="7"/>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+          </svg>
+        </div>
+
+        <h2 class="summary-title" id="summary-rank">Mestre das Chaves Farmacológicas</h2>
+        <p class="summary-subtitle">Você concluiu a Operação Chave-Fechadura de Introdução à Farmacologia!</p>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-val" id="final-time">00:00</div>
+            <div class="metric-label">Tempo Total</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="final-accuracy">100%</div>
+            <div class="metric-label">Precisão (Acertos/Tentativas)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="final-first-try">6/6</div>
+            <div class="metric-label">Fase 1 de Primeira</div>
+          </div>
+        </div>
+
+        <div class="science-note">
+          <h4>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Nota Científica (Spoiler de Farmacodinâmica)
+          </h4>
+          <p>
+            A analogia de <strong>chave-fechadura</strong> remete à teoria clássica dos receptores proposta por <strong>Paul Ehrlich</strong> no início do século XX (<em>“corpora non agunt nisi fixata”</em>). Porém, na farmacologia moderna (Rang &amp; Dale; Golan), sabemos que os alvos moleculares (proteínas, receptores e enzimas) não são estruturas rígidas: eles são dinâmicos e flexíveis, ajustando sua conformação tridimensional ao se ligar ao fármaco — o chamado <strong>modelo de encaixe induzido (<em>induced fit</em>)</strong>.
+          </p>
+        </div>
+
+        <button class="btn-primary btn-teal" id="btn-play-again" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Jogar Novamente (Reembaralhar)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div class="feedback-toast" id="feedback-toast" role="status" aria-live="polite">
+    <div class="toast-icon" id="toast-icon"></div>
+    <div class="toast-content">
+      <h4 id="toast-title"></h4>
+      <p id="toast-msg"></p>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       DADOS DO JOGO (FASE 1 E FASE 2)
+       ========================================================================== */
+    const PAIRS_DATA = [
+      {
+        id: 'droga',
+        key: 'Droga',
+        definition: 'Substância capaz de alterar funções biológicas, com ou sem finalidade terapêutica (ex.: cafeína, álcool, morfina).',
+        hint: 'Pense no termo mais amplo da OMS para qualquer substância que modifica funções do organismo, terapêutica ou não.'
+      },
+      {
+        id: 'farmaco',
+        key: 'Fármaco',
+        definition: 'Princípio ativo de estrutura química conhecida que gera efeito biológico definido (ex.: dipirona, amoxicilina, losartana).',
+        hint: 'Refere-se especificamente à molécula ativa (IFA) de estrutura conhecida.'
+      },
+      {
+        id: 'medicamento',
+        key: 'Medicamento',
+        definition: 'Produto tecnicamente elaborado (princípio ativo + excipientes) com finalidade profilática, curativa, paliativa ou diagnóstica.',
+        hint: 'É a preparação farmacêutica pronta para uso clínico, combinando fármaco e excipientes.'
+      },
+      {
+        id: 'remedio',
+        key: 'Remédio',
+        definition: 'Qualquer recurso utilizado para aliviar sintomas ou dar conforto — inclui compressa morna, repouso, fisioterapia e também medicamentos.',
+        hint: 'Lembre-se do conceito guarda-chuva da Anvisa: nem sempre precisa ser farmacológico.'
+      },
+      {
+        id: 'farmacocinetica',
+        key: 'Farmacocinética',
+        definition: 'O que o organismo faz com o fármaco ao longo do trajeto de absorção, distribuição, metabolismo e excreção (ADME).',
+        hint: "Associe 'cinética' a movimento: o caminho que o fármaco percorre no corpo (ADME)."
+      },
+      {
+        id: 'farmacodinamica',
+        key: 'Farmacodinâmica',
+        definition: 'O que o fármaco faz no organismo ao interagir com alvos moleculares (receptores, enzimas, canais iônicos) para gerar resposta.',
+        hint: "Associe 'dinâmica' à ação/força do fármaco sobre seus alvos moleculares."
+      }
+    ];
+
+    const BONUS_OPTIONS = ['Remédio', 'Medicamento', 'Fármaco', 'Droga'];
+
+    const BONUS_STEPS = [
+      {
+        question: 'Qual chave abre <strong>TUDO</strong> o que o paciente fez (chá, higiene do sono e comprimido)?',
+        answer: 'Remédio',
+        okFeedback: 'Exato! Chá, higiene do sono e o comprimido são todos recursos utilizados para aliviar sintomas ou dar conforto.',
+        errFeedback: 'Quase! Procure o conceito guarda-chuva da Anvisa que engloba tanto cuidados não farmacológicos quanto o comprimido.'
+      },
+      {
+        question: 'Qual chave abre <strong>APENAS</strong> o comprimido de zolpidem 10 mg?',
+        answer: 'Medicamento',
+        okFeedback: 'Perfeito! O comprimido pronto (princípio ativo + excipientes) é o Medicamento — já o zolpidem isolado é o Fármaco.',
+        errFeedback: 'Pense na forma farmacêutica pronta para administração (comprimido = princípio ativo + excipientes).'
+      }
+    ];
+
+    /* ==========================================================================
+       ESTADO GLOBAL DO JOGO
+       ========================================================================== */
+    const state = {
+      selectedKeyId: null,
+      unlockedIds: new Set(),
+      erroredLockIds: new Set(), // para medir acertos de primeira
+      hits: 0,
+      attempts: 0,
+      seconds: 0,
+      timerInterval: null,
+      soundEnabled: true,
+      toastTimeout: null,
+      bonusSolvedCount: 0
+    };
+
+    /* ==========================================================================
+       SINTETIZADOR DE ÁUDIO (WEB AUDIO API - SEM ARQUIVOS EXTERNOS)
+       ========================================================================== */
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === 'select') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(660, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'unlock') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (type === 'error') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            const t = now + idx * 0.09;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.12, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+            o.start(t);
+            o.stop(t + 0.34);
+          });
+        }
+      } catch (e) {
+        // Silencia caso o navegador bloqueie áudio
+      }
+    }
+
+    /* ==========================================================================
+       UTILITÁRIOS
+       ========================================================================== */
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const s = String(totalSeconds % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showToast(type, title, msg) {
+      const toast = document.getElementById('feedback-toast');
+      const iconEl = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-msg');
+
+      toast.className = `feedback-toast ${type}`;
+      titleEl.textContent = title;
+      msgEl.textContent = msg;
+
+      if (type === 'error') {
+        iconEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+      } else {
+        iconEl.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+      }
+
+      toast.classList.add('show');
+      clearTimeout(state.toastTimeout);
+      state.toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-progress').textContent = `${state.unlockedIds.size}/${PAIRS_DATA.length}`;
+      document.getElementById('hud-attempts').textContent = `${state.hits}/${state.attempts}`;
+      const remaining = PAIRS_DATA.length - state.unlockedIds.size;
+      document.getElementById('keys-remaining').textContent = remaining === 1 ? '1 restante' : `${remaining} restantes`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.seconds = 0;
+      document.getElementById('hud-timer').textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        state.seconds++;
+        document.getElementById('hud-timer').textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(state.timerInterval);
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       RENDERIZAÇÃO DA FASE 1
+       ========================================================================== */
+    const SVG_KEY = `<svg class="key-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>`;
+    const SVG_LOCK_CLOSED = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+    const SVG_LOCK_OPEN = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+
+    function renderPhase1() {
+      const keysContainer = document.getElementById('keys-container');
+      const locksContainer = document.getElementById('locks-container');
+      keysContainer.innerHTML = '';
+      locksContainer.innerHTML = '';
+
+      const shuffledKeys = shuffle(PAIRS_DATA);
+      const shuffledLocks = shuffle(PAIRS_DATA);
+
+      // Renderiza Chaves
+      shuffledKeys.forEach(item => {
+        const keyEl = document.createElement('div');
+        keyEl.className = 'key-card';
+        keyEl.draggable = true;
+        keyEl.dataset.id = item.id;
+        keyEl.setAttribute('role', 'button');
+        keyEl.setAttribute('tabindex', '0');
+        keyEl.innerHTML = `${SVG_KEY}<span class="key-label">${item.key}</span>`;
+
+        // Clique / toque para selecionar
+        keyEl.addEventListener('click', () => selectKey(item.id));
+        keyEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectKey(item.id);
+          }
+        });
+
+        // Drag-and-Drop
+        keyEl.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          keyEl.classList.add('dragging');
+          selectKey(item.id, true);
+        });
+        keyEl.addEventListener('dragend', () => {
+          keyEl.classList.remove('dragging');
+        });
+
+        keysContainer.appendChild(keyEl);
+      });
+
+      // Renderiza Fechaduras
+      shuffledLocks.forEach(item => {
+        const lockEl = document.createElement('div');
+        lockEl.className = 'lock-card';
+        lockEl.dataset.id = item.id;
+        lockEl.innerHTML = `
+          <div class="lock-header">
+            <div class="lock-icon-wrap">${SVG_LOCK_CLOSED}</div>
+            <span class="lock-badge">Trancada</span>
+          </div>
+          <p class="lock-definition">${item.definition}</p>
+        `;
+
+        // Clique na fechadura (modo toque/clique)
+        lockEl.addEventListener('click', () => {
+          if (state.unlockedIds.has(item.id)) return;
+          if (!state.selectedKeyId) {
+            showToast('error', 'Selecione uma chave primeiro', 'Clique em um conceito na coluna de Chaves ou arraste-o até aqui.');
+            return;
+          }
+          attemptMatch(state.selectedKeyId, item.id, lockEl);
+        });
+
+        // Eventos Drag-and-Drop
+        lockEl.addEventListener('dragover', (e) => {
+          if (state.unlockedIds.has(item.id)) return;
+          e.preventDefault();
+          lockEl.classList.add('drag-over');
+        });
+        lockEl.addEventListener('dragleave', () => {
+          lockEl.classList.remove('drag-over');
+        });
+        lockEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          lockEl.classList.remove('drag-over');
+          if (state.unlockedIds.has(item.id)) return;
+          const draggedId = e.dataTransfer.getData('text/plain') || state.selectedKeyId;
+          if (draggedId) {
+            attemptMatch(draggedId, item.id, lockEl);
+          }
+        });
+
+        locksContainer.appendChild(lockEl);
+      });
+    }
+
+    function selectKey(keyId, forceSelect = false) {
+      if (state.unlockedIds.has(keyId)) return;
+      if (!forceSelect && state.selectedKeyId === keyId) {
+        state.selectedKeyId = null;
+      } else {
+        state.selectedKeyId = keyId;
+        playSound('select');
+      }
+
+      document.querySelectorAll('.key-card').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id === state.selectedKeyId);
+      });
+    }
+
+    function attemptMatch(keyId, lockId, lockEl) {
+      state.attempts++;
+      const lockData = PAIRS_DATA.find(p => p.id === lockId);
+
+      if (keyId === lockId) {
+        // Acerto!
+        state.hits++;
+        state.unlockedIds.add(lockId);
+        state.selectedKeyId = null;
+
+        // Atualiza visual da fechadura
+        lockEl.classList.add('unlocked');
+        lockEl.querySelector('.lock-icon-wrap').innerHTML = SVG_LOCK_OPEN;
+        lockEl.querySelector('.lock-badge').innerHTML = `✓ ${lockData.key}`;
+
+        // Esconde a chave usada
+        const keyEl = document.querySelector(`.key-card[data-id="${keyId}"]`);
+        if (keyEl) {
+          keyEl.classList.remove('selected');
+          keyEl.classList.add('used');
+        }
+
+        playSound('unlock');
+        showToast('success', `Fechadura destrancada: ${lockData.key}!`, 'Encaixe perfeito entre conceito e definição.');
+        updateHUD();
+
+        // Verifica conclusão da Fase 1
+        if (state.unlockedIds.size === PAIRS_DATA.length) {
+          setTimeout(() => {
+            playSound('fanfare');
+            const banner = document.getElementById('phase1-banner');
+            banner.classList.add('visible');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 350);
+        }
+      } else {
+        // Erro!
+        state.erroredLockIds.add(lockId);
+        playSound('error');
+        lockEl.classList.remove('shake');
+        void lockEl.offsetWidth; // reinicia animação
+        lockEl.classList.add('shake');
+        setTimeout(() => lockEl.classList.remove('shake'), 480);
+
+        showToast('error', 'Chave emperrou! Dica:', lockData.hint);
+        updateHUD();
+      }
+    }
+
+    /* ==========================================================================
+       RENDERIZAÇÃO DA FASE 2 (RODADA BÔNUS)
+       ========================================================================== */
+    function renderBonusPhase() {
+      const container = document.getElementById('bonus-container');
+      container.innerHTML = '';
+      state.bonusSolvedCount = 0;
+      document.getElementById('bonus-finish-wrap').style.display = 'none';
+
+      BONUS_STEPS.forEach((step, idx) => {
+        const card = document.createElement('div');
+        card.className = `bonus-card ${idx > 0 ? 'locked-step' : ''}`;
+        card.id = `bonus-step-${idx}`;
+
+        const optionsHtml = BONUS_OPTIONS.map(opt => `
+          <button type="button" class="option-key-btn" data-opt="${opt}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            ${opt}
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="bonus-question">
+            <span class="step-num">${idx + 1}</span>
+            <span>${step.question}</span>
+          </div>
+          <div class="bonus-options">${optionsHtml}</div>
+          <div class="bonus-feedback" id="bonus-fb-${idx}"></div>
+        `;
+
+        card.querySelectorAll('.option-key-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleBonusAnswer(idx, btn.dataset.opt, btn, card));
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleBonusAnswer(stepIdx, chosen, btnEl, cardEl) {
+      if (cardEl.classList.contains('solved')) return;
+
+      const step = BONUS_STEPS[stepIdx];
+      const fbEl = document.getElementById(`bonus-fb-${stepIdx}`);
+      state.attempts++;
+
+      if (chosen === step.answer) {
+        state.hits++;
+        state.bonusSolvedCount++;
+        playSound('unlock');
+
+        cardEl.classList.add('solved');
+        btnEl.classList.add('correct');
+        cardEl.querySelectorAll('.option-key-btn').forEach(b => b.disabled = true);
+
+        fbEl.className = 'bonus-feedback show ok';
+        fbEl.textContent = step.okFeedback;
+
+        // Desbloqueia próximo passo ou botão final
+        const nextCard = document.getElementById(`bonus-step-${stepIdx + 1}`);
+        if (nextCard) {
+          nextCard.classList.remove('locked-step');
+        } else {
+          playSound('fanfare');
+          document.getElementById('bonus-finish-wrap').style.display = 'block';
+        }
+      } else {
+        playSound('error');
+        btnEl.classList.remove('wrong');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong');
+
+        fbEl.className = 'bonus-feedback show err';
+        fbEl.textContent = step.errFeedback;
+      }
+
+      updateHUD();
+    }
+
+    /* ==========================================================================
+       TELA FINAL DE CONCLUSÃO
+       ========================================================================== */
+    function showSummary() {
+      stopTimer();
+      const accuracy = state.attempts > 0 ? Math.round((state.hits / state.attempts) * 100) : 100;
+      const firstTryCount = PAIRS_DATA.length - state.erroredLockIds.size;
+
+      document.getElementById('final-time').textContent = formatTime(state.seconds);
+      document.getElementById('final-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('final-first-try').textContent = `${firstTryCount}/${PAIRS_DATA.length}`;
+
+      let rank = 'Mestre das Chaves Farmacológicas';
+      if (accuracy < 70) {
+        rank = 'Aprendiz em Farmacologia Básica';
+      } else if (accuracy < 90) {
+        rank = 'Especialista em Conceitos Farmacológicos';
+      }
+      document.getElementById('summary-rank').textContent = rank;
+
+      switchScreen('screen-summary');
+    }
+
+    /* ==========================================================================
+       INICIALIZAÇÃO E EVENTOS GLOBAIS
+       ========================================================================== */
+    function initGame() {
+      state.selectedKeyId = null;
+      state.unlockedIds.clear();
+      state.erroredLockIds.clear();
+      state.hits = 0;
+      state.attempts = 0;
+      state.bonusSolvedCount = 0;
+
+      document.getElementById('phase1-banner').classList.remove('visible');
+      document.getElementById('feedback-toast').classList.remove('show');
+
+      renderPhase1();
+      renderBonusPhase();
+      updateHUD();
+      startTimer();
+      switchScreen('screen-phase1');
+    }
+
+    document.getElementById('btn-restart').addEventListener('click', initGame);
+    document.getElementById('btn-play-again').addEventListener('click', initGame);
+
+    document.getElementById('btn-go-bonus').addEventListener('click', () => {
+      switchScreen('screen-phase2');
+    });
+
+    document.getElementById('btn-go-summary').addEventListener('click', showSummary);
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.soundEnabled ? 'Som' : 'Mudo';
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGame);
+    } else {
+      initGame();
+    }
+  </script>
+</body>
+</html>
+```
