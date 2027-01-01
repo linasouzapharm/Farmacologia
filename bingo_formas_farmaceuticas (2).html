@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo das Formas Farmacêuticas — Aula 03</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-bg: #f0fdfa;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.1);
+      border: 1px solid #e2e8f0;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* MODO PROFESSORA */
+    .clue-box {
+      background: var(--primary-bg);
+      border: 2px dashed var(--primary-light);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .clue-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clue-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      max-width: 720px;
+    }
+
+    .answer-badge {
+      display: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    .answer-badge.visible {
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .history-section h3 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .chip.latest {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* MODO ALUNO */
+    .student-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bingo-banner {
+      display: none;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      animation: pulse 1.2s infinite;
+    }
+
+    .bingo-banner.show {
+      display: block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 2.2vw, 0.95rem);
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .cell:hover {
+      border-color: var(--primary-light);
+    }
+
+    .cell.marked {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    .cell.win {
+      background: var(--accent);
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Bingo das Formas Farmacêuticas</h1>
+      <p>Farmacologia Básica — Aula 03 | Profa. Lina Valéria dos Santos Souza</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('aluno', this)">Cartela do Aluno (4×4)</button>
+      <button class="tab-btn" onclick="switchTab('prof', this)">Sorteador da Professora</button>
+    </div>
+
+    <!-- PAINEL DO ALUNO -->
+    <section id="panel-aluno" class="panel active">
+      <div class="student-header">
+        <span style="font-weight: 600; color: var(--muted);">Toque na forma farmacêutica correspondente à dica sorteada.</span>
+        <button class="btn btn-outline" onclick="generateCard()">Nova Cartela</button>
+      </div>
+
+      <div id="bingo-banner" class="bingo-banner">
+        BINGO! Levante a mão e aguarde a conferência da professora!
+      </div>
+
+      <div id="bingo-grid" class="bingo-grid"></div>
+      <p class="footer-note">Complete 1 linha, 1 coluna ou 1 diagonal para fazer BINGO.</p>
+    </section>
+
+    <!-- PAINEL DA PROFESSORA -->
+    <section id="panel-prof" class="panel">
+      <div class="clue-box">
+        <div id="clue-counter" class="clue-counter">Pronto para iniciar</div>
+        <div id="clue-text" class="clue-text">Clique em "Sortear Dica" para começar o Bingo em sala!</div>
+        <div id="answer-badge" class="answer-badge"></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-draw" class="btn btn-primary" onclick="drawNext()">Sortear Dica</button>
+        <button id="btn-reveal" class="btn btn-accent" onclick="revealAnswer()" disabled>Revelar Resposta</button>
+        <button class="btn btn-outline" onclick="resetGame()">Reiniciar Sorteio</button>
+      </div>
+
+      <div class="history-section">
+        <h3>Formas já sorteadas (para conferência de Bingo):</h3>
+        <div id="history-chips" class="history-chips"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        name: "Cápsula Dura",
+        clue: "Forma sólida com duas seções cilíndricas encaixadas (corpo e tampa), geralmente de gelatina, preenchida com pós ou microgrânulos."
+      },
+      {
+        name: "Cápsula Mole",
+        clue: "Invólucro gelatinoso único, mais espesso e flexível, normalmente preenchido com conteúdos líquidos ou oleosos (ex.: Vitamina D)."
+      },
+      {
+        name: "Comprimido",
+        clue: "Forma sólida obtida pela compressão de volumes uniformes de partículas; só pode ser partido se houver sulco e autorização em bula."
+      },
+      {
+        name: "Comprimido Revestido",
+        clue: "Possui camadas finas de revestimento para proteger contra luz/umidade ou mascarar sabor amargo, sem alterar a velocidade de liberação (inclui drágeas)."
+      },
+      {
+        name: "Liberação Retardada",
+        clue: "Tipo de liberação modificada que inclui as preparações gastrorresistentes (revestimento entérico). NÃO pode ser partido nem macerado."
+      },
+      {
+        name: "Liberação Prolongada",
+        clue: "Permite redução na frequência de doses (siglas XR, ER, XL, SR, Retard). Risco de dose dumping se for partido ou macerado."
+      },
+      {
+        name: "Liberação Imediata",
+        clue: "Tipo de liberação de formas farmacêuticas convencionais que não foram modificadas intencionalmente na formulação."
+      },
+      {
+        name: "Comprimido Sublingual",
+        clue: "Colocado debaixo da língua para absorção direta pela mucosa oral, evitando o efeito de primeira passagem hepática."
+      },
+      {
+        name: "Comprimido Orodispersível",
+        clue: "Desintegra ou dissolve rapidamente sobre a língua em contato com a saliva, sem precisar de água (ótimo para disfagia e náuseas)."
+      },
+      {
+        name: "Comprimido Mastigável",
+        clue: "Formulado e flavorizado para ser mastigado antes da deglutição (ex.: hidróxido de alumínio, montelucaste)."
+      },
+      {
+        name: "Comprimido Efervescente",
+        clue: "Contém ácidos e carbonatos/bicarbonatos que liberam CO₂ em água; deve ser dissolvido antes da administração."
+      },
+      {
+        name: "Pó",
+        clue: "Forma sólida seca com tamanho de partícula reduzido; muito usado para fármacos instáveis em meio líquido (ex.: SRO, antibióticos para reconstituir)."
+      },
+      {
+        name: "Pó para Inalação",
+        clue: "Partículas micronizadas acondicionadas em inaladores de pó seco (DPI), sem gás propelente; acionado pela inspiração do paciente."
+      },
+      {
+        name: "Granulado",
+        clue: "Agregados secos e uniformes de partículas de pó, resistentes ao manuseio, que escoam melhor e absorvem menos umidade que o pó fino."
+      },
+      {
+        name: "Supositório",
+        clue: "Forma sólida cônica ou ogival destinada à inserção retal, que funde ou dissolve à temperatura corporal."
+      },
+      {
+        name: "Solução",
+        clue: "Forma líquida límpida e homogênea com o princípio ativo completamente dissolvido; não precisa agitar antes de usar."
+      },
+      {
+        name: "Xarope",
+        clue: "Forma líquida aquosa de alta viscosidade com pelo menos 45% de sacarose ou outros açúcares; atenção em pacientes diabéticos."
+      },
+      {
+        name: "Suspensão",
+        clue: "Forma líquida heterogênea com partículas sólidas insolúveis dispersas; regra obrigatória: AGITAR ANTES DE USAR."
+      },
+      {
+        name: "Emulsão",
+        clue: "Sistema líquido heterogêneo de dois líquidos imiscíveis (água e óleo) estabilizados por tensoativos (ex.: Propofol)."
+      },
+      {
+        name: "Loção",
+        clue: "Preparação líquida ou semilíquida fluida para aplicação na pele sem fricção intensa, prática para grandes áreas e regiões pilosas."
+      },
+      {
+        name: "Injetáveis",
+        clue: "Preparações líquidas estéreis e apirogênicas para administração parenteral (IV, IM, SC); suspensões e oleosos nunca vão por via IV."
+      },
+      {
+        name: "Colírio",
+        clue: "Solução ou suspensão estéril com pH e isotonicidade adequados para instilação ocular; não encostar a ponta no olho."
+      },
+      {
+        name: "Aerossol",
+        clue: "Sistema pressurizado com gás propelente que libera partículas ou gotículas (ex.: bombinha de salbutamol)."
+      },
+      {
+        name: "Spray",
+        clue: "Solução ou suspensão convertida em jato de gotículas por válvula mecânica, sem gás propelente (ex.: spray nasal)."
+      },
+      {
+        name: "Pomada",
+        clue: "Forma semissólida de base geralmente oleosa/oclusiva, ideal para lesões secas e descamativas."
+      },
+      {
+        name: "Creme",
+        clue: "Emulsão semissólida (água + óleo) de fácil espalhabilidade e boa aceitação cosmética; sai facilmente com água."
+      },
+      {
+        name: "Gel",
+        clue: "Forma semissólida translúcida, isenta de óleo, de absorção rápida e efeito refrescante; muito usada na Fisioterapia."
+      },
+      {
+        name: "Pasta",
+        clue: "Pomada firme e espessa com grande quantidade de sólidos em dispersão (pelo menos 25%), protetora e secativa (ex.: Pasta d'água)."
+      },
+      {
+        name: "Gás",
+        clue: "Preparação gasosa com fins medicinais, usada principalmente em ambiente hospitalar por inalação (ex.: oxigênio, óxido nitroso)."
+      }
+    ];
+
+    // Utilitário de embaralhamento (Fisher-Yates)
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Troca de abas
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    // ========== MODO ALUNO ==========
+    let cardState = [];
+
+    function generateCard() {
+      const selected = shuffle(ITEMS).slice(0, 16);
+      cardState = selected.map(item => ({ name: item.name, marked: false }));
+      renderCard();
+    }
+
+    function renderCard() {
+      const grid = document.getElementById('bingo-grid');
+      grid.innerHTML = '';
+
+      const winIndices = getWinningIndices();
+      const banner = document.getElementById('bingo-banner');
+      banner.classList.toggle('show', winIndices.size > 0);
+
+      cardState.forEach((cell, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cell';
+        if (cell.marked) div.classList.add('marked');
+        if (winIndices.has(idx)) div.classList.add('win');
+        div.textContent = cell.name;
+        div.onclick = () => {
+          cardState[idx].marked = !cardState[idx].marked;
+          renderCard();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    function getWinningIndices() {
+      const lines = [
+        // Linhas
+        [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+        // Colunas
+        [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+        // Diagonais
+        [0, 5, 10, 15], [3, 6, 9, 12]
+      ];
+      const winners = new Set();
+      lines.forEach(line => {
+        if (line.every(i => cardState[i].marked)) {
+          line.forEach(i => winners.add(i));
+        }
+      });
+      return winners;
+    }
+
+    // ========== MODO PROFESSORA ==========
+    let deck = [];
+    let drawn = [];
+    let currentItem = null;
+
+    function resetGame() {
+      deck = shuffle(ITEMS);
+      drawn = [];
+      currentItem = null;
+      document.getElementById('clue-counter').textContent = `Pronto para iniciar (${deck.length} dicas disponíveis)`;
+      document.getElementById('clue-text').textContent = 'Clique em "Sortear Dica" para começar o Bingo em sala!';
+      const badge = document.getElementById('answer-badge');
+      badge.textContent = '';
+      badge.classList.remove('visible');
+      document.getElementById('btn-draw').disabled = false;
+      document.getElementById('btn-reveal').disabled = true;
+      document.getElementById('history-chips').innerHTML = '';
+    }
+
+    function drawNext() {
+      if (deck.length === 0) return;
+
+      currentItem = deck.pop();
+      drawn.unshift(currentItem);
+
+      document.getElementById('clue-counter').textContent = `Dica ${drawn.length} de ${ITEMS.length}`;
+      document.getElementById('clue-text').textContent = currentItem.clue;
+
+      const badge = document.getElementById('answer-badge');
+      badge.textContent = currentItem.name;
+      badge.classList.remove('visible');
+
+      document.getElementById('btn-reveal').disabled = false;
+      if (deck.length === 0) {
+        document.getElementById('btn-draw').disabled = true;
+      }
+    }
+
+    function revealAnswer() {
+      if (!currentItem) return;
+      document.getElementById('answer-badge').classList.add('visible');
+      document.getElementById('btn-reveal').disabled = true;
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-chips');
+      container.innerHTML = '';
+      drawn.forEach((item, idx) => {
+        const span = document.createElement('span');
+        span.className = 'chip' + (idx === 0 ? ' latest' : '');
+        span.textContent = `${drawn.length - idx}. ${item.name}`;
+        container.appendChild(span);
+      });
+    }
+
+    // Inicialização
+    generateCard();
+    resetGame();
+  </script>
+</body>
+</html>
